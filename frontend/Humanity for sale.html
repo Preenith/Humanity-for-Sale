@@ -1,0 +1,927 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Humanity for Sale is a fictional marketplace for extraordinary human stories and the moments that shape us.">
+  <title>HUMANITY FOR SALE — Some things money was never meant to buy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;display=swap" rel="stylesheet">
+  <style>
+@charset "UTF-8";
+
+:root {
+  color-scheme: light;
+  --paper: #f4f0e7;
+  --paper-deep: #ebe5d8;
+  --ink: #1d2924;
+  --muted: #6a716b;
+  --green: #355847;
+  --orange: #e27954;
+  --line: rgba(29, 41, 36, .18);
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --mono: "DM Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+body:has(dialog[open]) { overflow: hidden; }
+img { display: block; width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+::selection { background: #d7a47f; color: var(--ink); }
+
+.skip-link { position: fixed; top: 10px; left: 10px; z-index: 20; padding: 12px 16px; transform: translateY(-160%); background: var(--ink); color: white; }
+.skip-link:focus { transform: translateY(0); }
+.site-header { height: 84px; padding: 0 6.1%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); position: relative; z-index: 5; }
+.brand { display: inline-flex; gap: 11px; align-items: center; }
+.brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: 50%; font: 500 18px var(--serif); letter-spacing: -3px; padding-right: 3px; }
+.brand-mark span { color: var(--orange); }
+.brand-name { font: 500 9px/1.35 var(--mono); letter-spacing: .07em; }
+.primary-nav { display: flex; align-items: center; gap: clamp(20px, 3.2vw, 48px); font-size: 12px; }
+.primary-nav > a:not(.nav-cta), .footer-nav a { transition: color .2s ease; }
+.primary-nav > a:not(.nav-cta):hover, .footer-nav a:hover { color: var(--orange); }
+.nav-cta { padding: 12px 17px; background: var(--ink); color: var(--paper); }
+.nav-cta span { padding-left: 12px; color: #e8a181; }
+.menu-toggle { display: none; }
+
+.hero { position: relative; min-height: 640px; padding: 85px 6.1% 100px; display: grid; grid-template-columns: 1fr .88fr; align-items: center; gap: 5%; overflow: hidden; }
+.hero-copy { position: relative; z-index: 1; padding-bottom: 5px; }
+.eyebrow { margin: 0 0 25px; display: flex; align-items: center; gap: 11px; color: var(--green); font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.eyebrow-line { display: inline-block; width: 27px; height: 1px; background: var(--orange); }
+.hero h1 { margin: 0; font: 500 clamp(43px, 6.1vw, 86px)/.99 var(--serif); letter-spacing: -.055em; }
+h1 em, h2 em { color: var(--green); font-weight: 500; }
+.hero h1 em { font-style: italic; }
+.hero-description { max-width: 430px; margin: 27px 0 0; color: #525d56; font-size: 14px; line-height: 1.8; }
+.hero-actions { display: flex; align-items: center; gap: 27px; margin-top: 30px; }
+.button { min-height: 48px; display: inline-flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 19px; border: 0; cursor: pointer; font-size: 11px; transition: background .2s, transform .2s; }
+.button:hover { transform: translateY(-2px); }
+.button-dark { background: var(--ink); color: #fff; }
+.button-dark:hover { background: var(--green); }
+.button span { color: #e8a181; font-size: 15px; }
+.text-link { display: inline-flex; align-items: center; gap: 13px; font-size: 11px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.text-link span { color: var(--orange); font-size: 15px; }
+.hero-note { position: absolute; bottom: -82px; display: flex; align-items: center; gap: 10px; font: 9px var(--mono); letter-spacing: .1em; color: var(--muted); }
+.note-star { color: var(--orange); font-size: 17px; }
+.hero-art { align-self: stretch; position: relative; min-height: 410px; margin: 4px 0 0; }
+.hero-art::before { content: ""; position: absolute; z-index: 1; inset: -13px 15px 13px -15px; border: 1px solid var(--orange); pointer-events: none; }
+.hero-art > img { height: 100%; min-height: 410px; object-fit: cover; filter: saturate(.72); }
+.photo-caption { position: absolute; left: 17px; right: 17px; bottom: 15px; display: flex; justify-content: space-between; color: white; font: 8px var(--mono); letter-spacing: .12em; text-shadow: 0 1px 5px #000; }
+.hero-sticker { position: absolute; right: -25px; top: 35px; width: 107px; height: 107px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; border-radius: 50%; background: var(--orange); transform: rotate(9deg); font: 8px/1.4 var(--mono); letter-spacing: .08em; text-align: center; }
+.hero-sticker b { font-size: 17px; font-weight: 400; }
+.scroll-cue { position: absolute; bottom: 24px; left: 6.1%; display: flex; align-items: center; gap: 11px; font: 8px var(--mono); letter-spacing: .11em; color: var(--muted); }
+.scroll-cue span { width: 24px; height: 1px; background: var(--orange); }
+
+.section-pad { padding: 105px 10%; }
+.experiences { background: #e9e5db; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 49px; }
+.section-heading .eyebrow { margin-bottom: 18px; }
+.section-heading h2, .belief h2, .share h2 { margin: 0; font: 500 clamp(39px, 5vw, 62px)/1.07 var(--serif); letter-spacing: -.04em; }
+.section-intro { max-width: 270px; margin: 0 0 4px; color: var(--muted); font-size: 13px; line-height: 1.75; }
+.experience-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.experience-card { min-width: 0; }
+.card-image { display: block; position: relative; height: clamp(190px, 24vw, 300px); overflow: hidden; background: #c8c0af; }
+.card-image img { height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); filter: saturate(.78); }
+.card-image:hover img, .card-image:focus-visible img { transform: scale(1.045); }
+.card-heartbeat .card-image img { object-fit: cover; object-position: center 35%; }
+.image-index { position: absolute; left: 12px; top: 12px; padding: 7px 9px; background: var(--paper); color: var(--ink); font: 8px var(--mono); letter-spacing: .07em; }
+.image-arrow { position: absolute; right: 12px; bottom: 12px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--orange); font-size: 16px; }
+.card-copy { padding: 18px 2px 0; }
+.card-category { margin: 0 0 9px; color: var(--green); font: 8px var(--mono); letter-spacing: .09em; }
+.card-copy h3 { margin: 0 0 9px; font: 500 24px var(--serif); }
+.card-copy > p:not(.card-category) { min-height: 62px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.discover-link { margin-top: 13px; padding: 0 0 6px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; font-size: 10px; }
+.discover-link span { padding-left: 13px; color: var(--orange); }
+.collection-footnote { margin: 43px 0 0; padding-top: 15px; border-top: 1px solid var(--line); color: var(--muted); font: 8px var(--mono); letter-spacing: .1em; }
+.collection-footnote span { padding-right: 8px; color: var(--orange); font-size: 14px; vertical-align: middle; }
+
+.belief { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 570px; background: var(--green); color: var(--paper); }
+.belief-image { position: relative; min-height: 480px; }
+.belief-image img { height: 100%; position: absolute; inset: 0; object-fit: cover; filter: saturate(.65) brightness(.78); }
+.image-side-note { position: absolute; left: 22px; bottom: 19px; color: white; font: 8px var(--mono); letter-spacing: .13em; writing-mode: vertical-rl; transform: rotate(180deg); }
+.belief-copy { align-self: center; max-width: 620px; padding: 80px 12% 80px 11%; }
+.belief-copy .eyebrow { color: #e6b494; }
+.belief-copy h2 { font-size: clamp(37px, 4vw, 54px); }
+.belief-copy h2 em { color: #e9a47e; }
+.belief-copy > p:not(.eyebrow) { max-width: 460px; color: rgba(244,240,231,.78); font-size: 12px; line-height: 1.85; }
+.belief-copy > p:nth-of-type(2) { margin-top: 24px; }
+.belief-copy .text-link { margin-top: 13px; border-color: rgba(244,240,231,.35); }
+.belief-copy .text-link span { color: #e9a47e; }
+.belief-index { position: absolute; right: 5%; bottom: 25px; color: rgba(244,240,231,.6); font: 9px var(--mono); }
+
+.how { padding-top: 110px; padding-bottom: 110px; }
+.how-heading { margin-bottom: 65px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); }
+.step { position: relative; padding: 25px 11% 0 0; border-top: 1px solid var(--line); }
+.step + .step { padding-left: 10%; border-left: 1px solid var(--line); }
+.step-number { color: var(--orange); font: 10px var(--mono); letter-spacing: .1em; }
+.step-icon { display: block; margin: 24px 0 15px; color: var(--green); font: 32px var(--serif); }
+.step h3 { margin: 0 0 11px; font: 500 27px var(--serif); }
+.step p { max-width: 280px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+
+.human-value { position: relative; min-height: 520px; padding: 40px 8% 77px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; background: #d9e0d4; text-align: center; }
+.value-topline { position: absolute; top: 24px; left: 6%; right: 6%; display: flex; justify-content: space-between; color: var(--muted); font: 8px var(--mono); letter-spacing: .11em; }
+.human-value .eyebrow { margin: 44px 0 17px; }
+.human-value h2 { margin: 0; font: 500 clamp(40px, 6vw, 72px)/1.02 var(--serif); letter-spacing: -.04em; }
+.human-value h2 em { font-style: italic; }
+.value-description { max-width: 550px; margin: 24px 0 30px; color: #526056; font-size: 12px; line-height: 1.8; }
+.human-value blockquote { max-width: 610px; margin: 0; font: italic 500 clamp(18px, 2.4vw, 25px)/1.45 var(--serif); }
+.quote-attribution { margin-top: 14px; color: var(--green); font: 8px var(--mono); letter-spacing: .13em; }
+.value-spark { position: absolute; right: 9%; bottom: 8%; color: var(--orange); font-size: 40px; }
+
+.share { display: grid; grid-template-columns: .82fr 1fr; gap: 10%; padding-top: 110px; padding-bottom: 115px; }
+.share-copy { padding-top: 6px; }
+.share-copy .eyebrow { margin-bottom: 20px; }
+.share h2 { font-size: clamp(42px, 5vw, 63px); }
+.share-copy > p:not(.eyebrow) { max-width: 340px; margin: 20px 0 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.share-aside { display: flex; gap: 12px; align-items: center; margin-top: 43px; color: var(--green); font: 8px/1.6 var(--mono); letter-spacing: .08em; }
+.share-aside > span:first-child { color: var(--orange); font-size: 22px; }
+.story-form { padding-top: 5px; }
+.story-form label { display: block; position: relative; margin-bottom: 23px; color: var(--ink); font-size: 10px; font-weight: 600; }
+.story-form label > span:first-child { color: var(--orange); }
+.story-form input, .story-form select, .story-form textarea { width: 100%; display: block; margin-top: 10px; padding: 12px 0; border: 0; border-bottom: 1px solid #aeb2a9; border-radius: 0; outline: none; background: transparent; color: var(--ink); font-size: 12px; font-weight: 400; }
+.story-form textarea { resize: vertical; min-height: 100px; }
+.story-form input:focus, .story-form select:focus, .story-form textarea:focus { border-bottom-color: var(--green); }
+.story-form input::placeholder, .story-form textarea::placeholder { color: #858b83; opacity: 1; }
+.story-form select:invalid { color: #858b83; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+.field-hint { display: block; margin-top: 6px; color: var(--muted); font-size: 9px; font-weight: 400; }
+.submit-button { min-width: 190px; }
+.form-message { min-height: 20px; margin: 13px 0 0; color: var(--green); font-size: 11px; line-height: 1.5; }
+.form-message.is-error { color: #a44330; }
+.privacy-note { margin: 11px 0 0; color: var(--muted); font: 8px var(--mono); letter-spacing: .08em; }
+
+.site-footer { padding: 46px 6.1% 0; background: var(--ink); color: var(--paper); }
+.footer-main { display: grid; grid-template-columns: 1fr 1fr 1fr 1.5fr; gap: 30px; padding-bottom: 44px; }
+.footer-brand { align-self: start; }
+.footer-brand .brand-mark { border-color: rgba(244,240,231,.7); }
+.footer-manifesto { margin: 0; color: rgba(244,240,231,.65); font: italic 17px/1.45 var(--serif); }
+.footer-nav { display: flex; flex-direction: column; gap: 11px; font-size: 10px; }
+.footer-nav a:hover { color: #e9a47e; }
+.team-info { color: rgba(244,240,231,.65); font-size: 9px; line-height: 1.6; }
+.team-info p { margin: 0 0 6px; }
+.team-info strong { color: var(--paper); font: 11px var(--mono); letter-spacing: .1em; }
+.team-info .footer-label { margin-bottom: 9px; color: #e9a47e; font: 8px var(--mono); letter-spacing: .11em; }
+.footer-bottom { min-height: 53px; display: flex; justify-content: space-between; align-items: center; gap: 18px; border-top: 1px solid rgba(244,240,231,.18); color: rgba(244,240,231,.58); font: 8px var(--mono); letter-spacing: .08em; }
+.footer-bottom a { color: var(--paper); }
+.footer-bottom a:hover { color: #e9a47e; }
+
+.experience-dialog { width: min(520px, calc(100% - 32px)); padding: 48px; border: 1px solid var(--orange); background: var(--paper); color: var(--ink); }
+.experience-dialog::backdrop { background: rgba(18, 27, 23, .72); backdrop-filter: blur(3px); }
+.dialog-close { position: absolute; top: 12px; right: 15px; border: 0; background: transparent; color: var(--ink); cursor: pointer; font: 28px var(--serif); }
+.experience-dialog .eyebrow { margin-bottom: 17px; font-size: 8px; }
+.experience-dialog h2 { margin: 0; font: 500 42px/1.05 var(--serif); }
+.experience-dialog > p:not(.eyebrow) { color: var(--muted); font-size: 13px; line-height: 1.8; }
+.dialog-note { display: flex; gap: 10px; align-items: center; margin: 25px 0; padding-top: 15px; border-top: 1px solid var(--line); color: var(--green); font: 8px var(--mono); letter-spacing: .08em; }
+.dialog-note span { color: var(--orange); font-size: 17px; }
+.dialog-cta { text-decoration: none; }
+
+.nav-find:hover { color: var(--orange); }
+
+@media (min-width: 1500px) {
+  .hero, .site-header { padding-left: max(6.1%, calc((100% - 1320px) / 2)); padding-right: max(6.1%, calc((100% - 1320px) / 2)); }
+  .section-pad { padding-left: max(10%, calc((100% - 1180px) / 2)); padding-right: max(10%, calc((100% - 1180px) / 2)); }
+}
+@media (max-width: 900px) {
+  .site-header { padding: 0 5%; }
+  .primary-nav { gap: 19px; }
+  .hero { padding-left: 6%; padding-right: 6%; grid-template-columns: 1.1fr .9fr; gap: 4%; }
+  .hero h1 { font-size: clamp(44px, 7vw, 64px); }
+  .hero-art, .hero-art > img { min-height: 360px; }
+  .section-pad { padding-left: 7%; padding-right: 7%; }
+  .experience-grid { grid-template-columns: repeat(2, 1fr); gap: 34px 22px; }
+  .card-image { height: clamp(220px, 34vw, 310px); }
+  .card-copy > p:not(.card-category) { min-height: auto; }
+  .belief-copy { padding-left: 9%; padding-right: 8%; }
+  .share { gap: 6%; }
+  .footer-main { grid-template-columns: 1fr 1fr 1fr; }
+  .team-info { grid-column: 2 / 4; }
+}
+@media (max-width: 650px) {
+  html { scroll-padding-top: 72px; }
+  .site-header { height: 70px; padding: 0 6%; }
+  .brand-mark { width: 36px; height: 36px; }
+  .menu-toggle { width: 42px; height: 42px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line); background: transparent; cursor: pointer; }
+  .menu-toggle span { display: block; width: 17px; height: 1px; background: var(--ink); transition: transform .2s; }
+  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+  .primary-nav { position: absolute; top: 69px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 6% 20px; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 12px 15px rgba(29,41,36,.07); }
+  .primary-nav.is-open { display: flex; }
+  .nav-cta { align-self: flex-start; margin-top: 14px; }
+  .hero { min-height: auto; padding: 60px 7% 76px; display: flex; flex-direction: column; align-items: stretch; gap: 49px; }
+  .hero h1 { font-size: clamp(44px, 12vw, 67px); }
+  .hero-description { max-width: 420px; margin-top: 20px; font-size: 13px; }
+  .hero-actions { flex-wrap: wrap; gap: 18px; margin-top: 23px; }
+  .hero-note { position: static; margin-top: 28px; font-size: 8px; }
+  .hero-art { min-height: 340px; margin: 0 4px 0 8px; }
+  .hero-art > img { min-height: 340px; }
+  .hero-sticker { right: -19px; top: 20px; width: 90px; height: 90px; font-size: 7px; }
+  .scroll-cue { bottom: 22px; left: 7%; }
+  .section-pad { padding: 75px 7%; }
+  .section-heading { display: block; margin-bottom: 35px; }
+  .section-heading h2, .belief h2, .share h2 { font-size: clamp(39px, 10vw, 53px); }
+  .section-intro { margin-top: 18px; }
+  .experience-grid { gap: 30px 14px; }
+  .card-image { height: clamp(165px, 48vw, 260px); }
+  .card-copy { padding-top: 13px; }
+  .card-copy h3 { font-size: 21px; }
+  .card-copy > p:not(.card-category) { font-size: 10px; }
+  .card-category { font-size: 7px; }
+  .image-index { left: 7px; top: 7px; padding: 6px; font-size: 7px; }
+  .image-arrow { right: 7px; bottom: 7px; width: 29px; height: 29px; }
+  .discover-link { font-size: 9px; }
+  .collection-footnote { margin-top: 35px; font-size: 7px; line-height: 1.8; }
+  .belief { grid-template-columns: 1fr; }
+  .belief-image { min-height: 300px; }
+  .belief-copy { padding: 65px 8% 75px; }
+  .belief-copy h2 { font-size: 44px; }
+  .belief-index { bottom: 19px; }
+  .how { padding-top: 78px; padding-bottom: 80px; }
+  .steps { grid-template-columns: 1fr; }
+  .step, .step + .step { min-height: 185px; padding: 20px 0 25px 60px; border-left: 0; }
+  .step + .step { border-top: 1px solid var(--line); }
+  .step-number { position: absolute; top: 22px; left: 0; }
+  .step-icon { margin: 0 0 8px; font-size: 25px; }
+  .step h3 { font-size: 25px; }
+  .step p { max-width: 350px; }
+  .human-value { min-height: 500px; padding: 40px 7% 65px; }
+  .value-topline { left: 6%; right: 6%; font-size: 6px; }
+  .human-value .eyebrow { margin-top: 49px; }
+  .human-value h2 { font-size: clamp(39px, 10vw, 57px); }
+  .value-description { font-size: 11px; }
+  .human-value blockquote { font-size: 20px; }
+  .value-spark { right: 5%; bottom: 4%; font-size: 28px; }
+  .share { grid-template-columns: 1fr; gap: 42px; padding-top: 78px; padding-bottom: 80px; }
+  .share-copy > p:not(.eyebrow) { max-width: 420px; }
+  .share-aside { margin-top: 25px; }
+  .form-row { gap: 15px; }
+  .story-form label { font-size: 9px; }
+  .site-footer { padding: 36px 7% 0; }
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 26px 15px; padding-bottom: 30px; }
+  .footer-manifesto { font-size: 14px; }
+  .footer-nav { grid-column: 1; grid-row: 2; }
+  .team-info { grid-column: 2; grid-row: 2; font-size: 8px; }
+  .footer-bottom { min-height: 64px; flex-wrap: wrap; justify-content: space-between; padding: 13px 0; font-size: 7px; }
+  .footer-bottom > span { flex-basis: 100%; }
+  .experience-dialog { padding: 41px 25px 28px; }
+  .experience-dialog h2 { font-size: 36px; }
+}
+@media (max-width: 370px) {
+  .experience-grid { grid-template-columns: 1fr; }
+  .card-image { height: 260px; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  .footer-main { grid-template-columns: 1fr; }
+  .footer-nav, .team-info { grid-column: 1; grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* ================================================================
+   HUMANITY FOR SALE — DARK LUXURY EDITORIAL REDESIGN
+   ================================================================ */
+:root {
+  color-scheme: dark;
+  --paper: #090909;
+  --paper-deep: #11100e;
+  --ink: #f2ede4;
+  --muted: #a49b8f;
+  --green: #c9a66b;
+  --orange: #c9a66b;
+  --line: rgba(201,166,107,.25);
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Inter", Arial, sans-serif;
+  --mono: "DM Mono", monospace;
+}
+html { background:#090909; }
+body { background:#090909; color:#f2ede4; }
+::selection { background:#c9a66b; color:#090909; }
+.skip-link { background:#c9a66b; color:#090909; }
+.site-header {
+  min-height:84px; background:rgba(9,9,9,.94); border-bottom:1px solid rgba(201,166,107,.22);
+  backdrop-filter:blur(18px);
+}
+.brand-mark { border-color:#c9a66b; color:#f2ede4; }
+.brand-mark span { color:#c9a66b; }
+.brand-name { color:#e9e0d2; letter-spacing:.16em; }
+.primary-nav { color:#d5cec2; }
+.primary-nav > a:not(.nav-cta):hover,.footer-nav a:hover,.nav-find:hover { color:#c9a66b; }
+.nav-cta { background:#c9a66b; color:#090909; letter-spacing:.08em; text-transform:uppercase; }
+.menu-toggle { border-color:rgba(201,166,107,.35); }
+.menu-toggle span { background:#c9a66b; }
+.hero {
+  min-height:700px; padding-top:105px; padding-bottom:115px;
+  background:radial-gradient(ellipse at 78% 45%,rgba(117,82,40,.15),transparent 42%),#090909;
+}
+.eyebrow { color:#c9a66b; letter-spacing:.17em; font-size:9px; }
+.eyebrow-line { background:#c9a66b; width:32px; }
+.hero h1 { max-width:760px; color:#f2ede4; font-size:clamp(54px,7vw,100px); line-height:.94; letter-spacing:-.045em; }
+h1 em,h2 em { color:#c9a66b; }
+.hero-description { max-width:440px; color:#b8afa2; font-size:14px; line-height:1.9; }
+.button { min-height:50px; letter-spacing:.07em; text-transform:uppercase; font-size:10px; }
+.button-dark { background:#c9a66b; color:#090909; }
+.button-dark span { color:#090909; }
+.button-dark:hover { background:#e0c18b; }
+.text-link { color:#e9e0d2; border-color:rgba(201,166,107,.4); }
+.text-link span { color:#c9a66b; }
+.hero-note,.scroll-cue { color:#8f877c; }
+.note-star,.scroll-cue span { color:#c9a66b; background:#c9a66b; }
+.hero-art { min-height:460px; }
+.hero-art::before { border-color:rgba(201,166,107,.7); inset:-15px 15px 15px -15px; }
+.hero-art > img { min-height:460px; filter:brightness(.78) saturate(.72) contrast(1.04); }
+.photo-caption { color:#f2ede4; letter-spacing:.16em; }
+.hero-sticker { background:#c9a66b; color:#090909; box-shadow:0 12px 40px rgba(0,0,0,.3); }
+.section-pad { padding-top:112px; padding-bottom:112px; }
+.experiences { background:#10100f; }
+.section-heading { margin-bottom:55px; }
+.section-heading h2,.belief h2,.share h2 { color:#f2ede4; font-size:clamp(48px,5.5vw,72px); letter-spacing:-.035em; }
+.section-intro { max-width:330px; color:#a49b8f; font-size:13px; line-height:1.9; }
+.experience-grid { gap:26px; }
+.experience-card { min-width:0; }
+.card-image {
+  height:auto; aspect-ratio:4/5; background:#171512; border:1px solid rgba(201,166,107,.18);
+}
+.card-image img { height:100%; object-fit:cover; filter:brightness(.88) saturate(.78) contrast(1.04); }
+.card-image:hover img,.card-image:focus-visible img { transform:scale(1.055); filter:brightness(1) saturate(.9); }
+.image-index { left:13px; top:13px; padding:8px 10px; background:rgba(9,9,9,.82); color:#d8c49f; border:1px solid rgba(201,166,107,.4); backdrop-filter:blur(8px); }
+.image-arrow { background:#c9a66b; color:#090909; width:38px; height:38px; }
+.card-copy { padding:19px 2px 0; }
+.card-category { color:#c9a66b; font-size:8px; letter-spacing:.16em; }
+.card-copy h3 { color:#f2ede4; font:500 30px/1.05 var(--serif); letter-spacing:-.015em; }
+.card-copy > p:not(.card-category) { min-height:65px; color:#a49b8f; font-size:12px; line-height:1.8; }
+.discover-link { margin-top:15px; color:#e6ddcf; border-color:rgba(201,166,107,.35); font-size:9px; letter-spacing:.08em; text-transform:uppercase; }
+.discover-link span { color:#c9a66b; }
+.collection-footnote { margin-top:52px; padding-top:18px; border-color:rgba(201,166,107,.3); color:#a49b8f; letter-spacing:.15em; }
+.collection-footnote span { color:#c9a66b; }
+.belief { background:#15120e; color:#f2ede4; }
+.belief-image img { filter:brightness(.66) saturate(.65) contrast(1.08); }
+.belief-copy { padding-top:95px; padding-bottom:95px; }
+.belief-copy .eyebrow { color:#c9a66b; }
+.belief-copy h2 { color:#f2ede4; font-size:clamp(42px,4.5vw,62px); }
+.belief-copy h2 em { color:#c9a66b; }
+.belief-copy > p:not(.eyebrow) { color:#c0b7aa; font-size:13px; line-height:1.95; }
+.belief-copy .text-link { color:#f2ede4; border-color:rgba(201,166,107,.35); }
+.belief-index { color:rgba(201,166,107,.7); }
+.how { background:#090909; }
+.how-heading { margin-bottom:70px; }
+.steps { gap:0; }
+.step { border-color:rgba(201,166,107,.3); padding-top:28px; }
+.step + .step { border-left-color:rgba(201,166,107,.2); }
+.step-number,.step-icon { color:#c9a66b; }
+.step h3 { color:#f2ede4; font:500 31px var(--serif); }
+.step p { color:#a49b8f; font-size:12px; line-height:1.9; }
+.human-value {
+  min-height:560px; background:radial-gradient(ellipse at 50% 55%,rgba(126,89,42,.2),transparent 55%),#12100d;
+  color:#f2ede4; border-top:1px solid rgba(201,166,107,.24); border-bottom:1px solid rgba(201,166,107,.24);
+}
+.value-topline { color:#a99c88; }
+.human-value .eyebrow { color:#c9a66b; }
+.human-value h2 { color:#f2ede4; font-size:clamp(48px,6vw,78px); }
+.human-value h2 em { color:#c9a66b; }
+.value-description { color:#b7ad9f; font-size:13px; line-height:1.95; }
+.human-value blockquote { color:#e8dfd1; font-size:clamp(20px,2.5vw,29px); }
+.quote-attribution,.value-spark { color:#c9a66b; }
+.share { background:#090909; }
+.share h2 { color:#f2ede4; }
+.share-copy > p:not(.eyebrow) { color:#aaa195; font-size:13px; line-height:1.9; }
+.share-aside { color:#c9a66b; }
+.share-aside > span:first-child { color:#c9a66b; }
+.story-form label { color:#e8dfd1; font-size:10px; letter-spacing:.04em; }
+.story-form label > span:first-child { color:#c9a66b; }
+.story-form input,.story-form select,.story-form textarea {
+  color:#f2ede4; border-bottom-color:rgba(201,166,107,.35); background:transparent;
+}
+.story-form input:focus,.story-form select:focus,.story-form textarea:focus { border-bottom-color:#c9a66b; }
+.story-form input::placeholder,.story-form textarea::placeholder,.story-form select:invalid { color:#81796e; }
+.story-form select option { background:#171512; color:#f2ede4; }
+.field-hint,.privacy-note { color:#938a7e; }
+.form-message { color:#c9a66b; }
+.form-message.is-error { color:#e49a83; }
+.site-footer { background:#050505; color:#f2ede4; border-top:1px solid rgba(201,166,107,.3); }
+.footer-brand .brand-mark { border-color:#c9a66b; }
+.footer-manifesto,.team-info { color:#a49b8f; }
+.team-info strong { color:#e9d5ad; }
+.team-info .footer-label { color:#c9a66b; }
+.footer-nav { color:#d8d0c4; }
+.footer-nav a:hover,.footer-bottom a:hover { color:#c9a66b; }
+.footer-bottom { border-color:rgba(201,166,107,.2); color:#8e8579; }
+.footer-bottom a { color:#d8d0c4; }
+  border:1px solid rgba(201,166,107,.55); background:#11100e; color:#f2ede4;
+  box-shadow:0 24px 90px rgba(0,0,0,.55);
+}
+.dialog-close { color:#c9a66b; }
+.experience-dialog > p:not(.eyebrow) { color:#b7ad9f; line-height:1.9; }
+.dialog-note { border-color:rgba(201,166,107,.25); color:#c9a66b; }
+:focus-visible { outline-color:#c9a66b !important; }
+@media (max-width:900px) {
+  .hero { min-height:620px; }
+  .experience-grid { gap:34px 24px; }
+  .card-image { height:auto; aspect-ratio:4/5; }
+}
+@media (max-width:650px) {
+  .site-header { background:rgba(9,9,9,.97); }
+  .primary-nav { background:#11100e; border-color:rgba(201,166,107,.25); box-shadow:0 18px 30px rgba(0,0,0,.35); }
+  .hero { padding-top:64px; padding-bottom:90px; gap:42px; }
+  .hero h1 { font-size:clamp(47px,12vw,68px); }
+  .hero-art,.hero-art > img { min-height:390px; }
+  .section-pad { padding-top:78px; padding-bottom:78px; }
+  .section-heading { display:block; margin-bottom:34px; }
+  .section-heading h2,.belief h2,.share h2 { font-size:clamp(43px,11vw,58px); }
+  .section-intro { max-width:390px; margin-top:18px; }
+  .experience-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:34px 16px; }
+  .card-image { aspect-ratio:4/5; height:auto; }
+  .card-copy h3 { font-size:26px; }
+  .card-copy > p:not(.card-category) { min-height:0; font-size:11px; }
+  .image-index { left:8px; top:8px; padding:6px 7px; font-size:7px; }
+  .image-arrow { width:31px; height:31px; right:8px; bottom:8px; }
+  .belief { grid-template-columns:1fr; }
+  .belief-image { min-height:330px; }
+  .belief-copy { padding:65px 7%; }
+  .how-heading { margin-bottom:42px; }
+  .steps { grid-template-columns:1fr; }
+  .step,.step + .step { padding:24px 0 26px; border-left:0; border-top:1px solid rgba(201,166,107,.25); }
+  .step-icon { margin:15px 0 9px; }
+  .human-value { min-height:520px; padding:65px 7%; }
+  .value-topline { left:7%; right:7%; font-size:7px; }
+  .human-value h2 { font-size:clamp(43px,11vw,60px); }
+  .share { grid-template-columns:1fr; gap:42px; }
+  .form-row { gap:15px; }
+  .site-footer { padding-left:7%; padding-right:7%; }
+}
+@media (max-width:420px) {
+  .experience-grid { grid-template-columns:1fr; gap:34px; }
+  .card-image { aspect-ratio:4/5; }
+  .card-copy h3 { font-size:29px; }
+  .form-row { grid-template-columns:1fr; gap:0; }
+  .footer-main { grid-template-columns:1fr 1fr; }
+}
+
+  
+
+/* FINAL PALETTE PASS — OBSIDIAN / CHAMPAGNE / WARM IVORY */
+:root {
+  color-scheme: dark;
+  --hfs-obsidian: #090909;
+  --hfs-charcoal: #171717;
+  --hfs-gold: #C9A66B;
+  --hfs-ivory: #F2EDE4;
+  --hfs-muted: #A49B8F;
+  --paper: var(--hfs-obsidian);
+  --paper-deep: var(--hfs-charcoal);
+  --ink: var(--hfs-ivory);
+  --muted: var(--hfs-muted);
+  --green: var(--hfs-gold);
+  --orange: var(--hfs-gold);
+  --line: rgba(201,166,107,.22);
+}
+html, body { background: var(--hfs-obsidian); color: var(--hfs-ivory); }
+body { font-family: "Inter", Arial, sans-serif; }
+.site-header { background: rgba(9,9,9,.94); border-color: rgba(201,166,107,.22); }
+.primary-nav { color: var(--hfs-ivory); }
+.nav-cta, .button-dark, .hero-sticker, .image-arrow {
+  background: var(--hfs-gold); color: var(--hfs-obsidian);
+}
+.nav-cta span, .button-dark span { color: var(--hfs-obsidian); }
+.hero, .how, .share { background-color: var(--hfs-obsidian); }
+.experiences { background: var(--hfs-charcoal); }
+.card-image { background: var(--hfs-charcoal); border-color: rgba(201,166,107,.2); }
+.image-index { background: rgba(9,9,9,.86); color: var(--hfs-ivory); }
+.belief { background: #14120F; color: var(--hfs-ivory); }
+.human-value { background-color: #12100D; color: var(--hfs-ivory); }
+.site-footer { background: #050505; color: var(--hfs-ivory); }
+.story-form input, .story-form select, .story-form textarea,
+.story-form select option { background: var(--hfs-charcoal); color: var(--hfs-ivory); }
+::selection { background: var(--hfs-gold); color: var(--hfs-obsidian); }
+:focus-visible { outline-color: var(--hfs-gold) !important; }
+@media (max-width:650px) {
+  .primary-nav { background: var(--hfs-charcoal); }
+}
+
+
+/* FINAL DEVICE OPTIMIZATION — LAPTOP + PHONE */
+:root { --hfs-obsidian:#090909; --hfs-charcoal:#171717; --hfs-gold:#C9A66B; --hfs-ivory:#F2EDE4; --hfs-muted:#A49B8F; }
+html { background:var(--hfs-obsidian); }
+body { width:100%; overflow-x:hidden; background:var(--hfs-obsidian); color:var(--hfs-ivory); }
+img { max-width:100%; }
+.site-header { width:100%; }
+.hero, .section-pad, .site-footer { min-width:0; }
+.experience-card, .hero-copy, .hero-art, .belief-copy, .share-copy { min-width:0; }
+.card-image { aspect-ratio:4 / 5; height:auto; }
+.card-image img { width:100%; height:100%; object-fit:cover; }
+@media (min-width:1200px) {
+  .site-header { padding-left:max(6.1%, calc((100% - 1320px)/2)); padding-right:max(6.1%, calc((100% - 1320px)/2)); }
+  .hero { max-width:1600px; margin-inline:auto; grid-template-columns:minmax(0,1fr) minmax(360px,.88fr); }
+  .section-pad { padding-left:max(7%, calc((100% - 1240px)/2)); padding-right:max(7%, calc((100% - 1240px)/2)); }
+  .experience-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
+  .card-copy h3 { font-size:clamp(23px,1.8vw,30px); }
+  .card-copy > p:not(.card-category) { font-size:12px; min-height:66px; }
+}
+@media (min-width:768px) and (max-width:1199px) {
+  .site-header { padding-inline:5%; }
+  .primary-nav { gap:clamp(12px,2vw,24px); }
+  .hero { min-height:570px; padding:68px 5% 86px; grid-template-columns:1.05fr .95fr; gap:4%; }
+  .hero h1 { font-size:clamp(48px,6.2vw,72px); }
+  .hero-art,.hero-art > img { min-height:360px; }
+  .section-pad { padding:82px 6%; }
+  .experience-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:38px 24px; }
+  .card-image { max-height:420px; }
+  .card-copy h3 { font-size:28px; }
+  .card-copy > p:not(.card-category) { font-size:12px; }
+}
+@media (max-width:767px) {
+  .site-header { min-height:70px; height:70px; padding-inline:6%; }
+  .brand-name { font-size:8px; }
+  .hero { display:flex; flex-direction:column; min-height:0; padding:56px 7% 74px; gap:38px; }
+  .hero h1 { font-size:clamp(44px,11.5vw,66px); line-height:.98; }
+  .hero-description { font-size:13px; line-height:1.75; }
+  .hero-actions { flex-wrap:wrap; gap:14px 18px; }
+  .hero-art { min-height:0; height:auto; aspect-ratio:4/5; margin:0 8px; }
+  .hero-art > img { min-height:0; height:100%; }
+  .hero-sticker { width:82px; height:82px; right:-16px; top:16px; }
+  .hero-note { position:static; margin-top:24px; }
+  .scroll-cue { display:none; }
+  .section-pad { padding:70px 7%; }
+  .section-heading { display:block; margin-bottom:30px; }
+  .section-heading h2,.belief h2,.share h2 { font-size:clamp(40px,10vw,54px); }
+  .section-intro { max-width:440px; margin-top:15px; font-size:12px; }
+  .experience-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 15px; }
+  .card-image { aspect-ratio:4/5; height:auto; }
+  .card-copy { padding-top:12px; }
+  .card-copy h3 { font-size:clamp(21px,5.6vw,27px); line-height:1.05; }
+  .card-copy > p:not(.card-category) { min-height:0; font-size:10px; line-height:1.65; }
+  .card-category { font-size:7px; }
+  .belief { grid-template-columns:1fr; }
+  .belief-image { min-height:0; aspect-ratio:4/3; }
+  .belief-image img { height:100%; }
+  .belief-copy { padding:58px 7% 68px; }
+  .how { padding-top:72px; padding-bottom:72px; }
+  .steps { grid-template-columns:1fr; }
+  .step,.step + .step { min-height:0; padding:22px 0 25px 54px; border-left:0; border-top:1px solid var(--line); }
+  .step-number { position:absolute; top:23px; left:0; }
+  .step-icon { margin:0 0 9px; font-size:25px; }
+  .human-value { min-height:0; padding:68px 7%; }
+  .human-value h2 { font-size:clamp(42px,10.5vw,58px); }
+  .share { grid-template-columns:1fr; gap:34px; padding-top:72px; padding-bottom:72px; }
+  .form-row { grid-template-columns:1fr; gap:0; }
+  .site-footer { padding:34px 7% 0; }
+  .footer-main { grid-template-columns:1fr 1fr; gap:24px 14px; }
+  .footer-bottom { flex-wrap:wrap; gap:10px; padding:14px 0; }
+  .experience-dialog { width:min(92vw,560px); max-width:92vw; }
+}
+@media (max-width:480px) {
+  .experience-grid { grid-template-columns:1fr; gap:34px; }
+  .card-image { aspect-ratio:4/5; max-height:560px; }
+  .card-copy h3 { font-size:29px; }
+  .card-copy > p:not(.card-category) { font-size:12px; }
+  .card-category { font-size:8px; }
+  .discover-link { font-size:10px; }
+  .collection-footnote { font-size:7px; line-height:1.8; }
+  .footer-main { grid-template-columns:1fr; }
+  .footer-nav,.team-info { grid-column:auto; grid-row:auto; }
+  .hero-actions .button { width:100%; }
+  .text-link { align-self:flex-start; }
+}
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; } }
+
+
+/* LAPTOP PRESENTATION — optimized for 1366–1440px canvases */
+@media (min-width:1000px) {
+  .site-header { height:82px; }
+  .hero { min-height:650px; padding-top:82px; padding-bottom:92px; }
+  .hero h1 { font-size:clamp(68px,6vw,88px); }
+  .hero-art,.hero-art > img { min-height:470px; }
+  .section-pad { padding-top:104px; padding-bottom:104px; }
+  .section-heading { margin-bottom:48px; }
+  .experience-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
+  .card-image { aspect-ratio:4/5; height:auto; }
+  .card-copy h3 { font-size:29px; }
+  .card-copy > p:not(.card-category) { font-size:12px; min-height:70px; }
+}
+
+
+.saved-story-count { margin: 8px 0 0; color: var(--muted); font: 9px/1.6 var(--mono); letter-spacing: .04em; }
+.team-id-line { margin-top: 9px !important; color: #c9a66b; font: 9px var(--mono); letter-spacing: .06em; }
+.team-id-line strong { color: #e9d5ad; }
+.story-form .submit-button { cursor: pointer; }
+.story-form input:focus-visible, .story-form select:focus-visible, .story-form textarea:focus-visible, .story-form button:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid #c9a66b; outline-offset: 4px; }
+
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Humanity for Sale home">
+      <span class="brand-mark" aria-hidden="true">h<span>f</span>s</span>
+      <span class="brand-name">HUMANITY<br>FOR SALE</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span>
+    </button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="#experiences">Experiences</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#belief">Our belief</a>
+      <a href="#share">Share a story</a>
+      <a class="nav-cta" href="#experiences">Explore <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"></p>
+        <h1 id="hero-title">SOME THINGS MONEY<br>WAS NEVER MEANT TO <em>BUY.</em></h1>
+        <p class="hero-description">Discover the untold stories, unforgettable memories, and extraordinary human experiences that make life priceless.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#experiences">Explore experiences <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#belief">Discover the idea <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-note"><span class="note-star" aria-hidden="true">✳</span> BEYOND POSSESSIONS, BEYOND WEALTH — DISCOVER THE TRUE VALUE OF BEING HUMAN.</div>
+      </div>
+      <div class="hero-art" aria-label="A quiet moment by the sea">
+        <img src="image/5.jpeg" alt="A small cabin beside a still lake, surrounded by mountains" data-stitch-original-src="db2b6b82e739d947===/uploads/5-d3f636.jpg">
+        <div class="photo-caption"><span><br></span><span>THE WORLD, THROUGH YOU</span></div>
+        <div class="hero-sticker" aria-hidden="true"><span>THE<br>UNOWNABLE<br>IS THE<br>INFINITE.</span><b>✳</b></div>
+      </div>
+    </section>
+
+    <section class="experiences section-pad" id="experiences" aria-labelledby="experiences-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> A few lives. Opened up.</p>
+          <h2 id="experiences-title">Choose a <em>feeling.</em></h2>
+        </div>
+        <p class="section-intro">Every life is a collection of moments. Discover the memories, emotions and stories that make each one extraordinary.</p>
+      </div>
+      <div class="experience-grid">
+        <article class="experience-card card-wonder">
+          <a class="card-image" href="#experience-details" data-experience="wonder" aria-label="Discover The Wonder Years">
+            <img src="image/1.jpeg" alt="Children running together through a sunlit field" loading="lazy" data-stitch-original-src="fb51f2e82cef34da===/uploads/1-af8201.jpg">
+            <span class="image-index">01 / MEMORY</span>
+            <span class="image-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="card-copy"><p class="card-category">CHILDHOOD · WONDER</p><h3>The Wonder Years</h3><p>A grandmother&#39;s love, a childhood full of wonder.</p><button class="discover-link" type="button" data-experience="wonder">Discover story <span aria-hidden="true">↗</span></button></div>
+        </article>
+        <article class="experience-card card-heartbeat">
+          <a class="card-image" href="#experience-details" data-experience="heartbeat" aria-label="Discover The First Heartbeat">
+            <img src="image/4.png" alt="A young man and woman smiling at each other at sunset" loading="lazy" data-stitch-original-src="794b8b9a03d9c56a===/uploads/4-ea09fd.png">
+            <span class="image-index">02 / CONNECTION</span>
+            <span class="image-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="card-copy"><p class="card-category">LOVE · CONNECTION</p><h3>The First Heartbeat</h3><p>Discover the beautiful moment when a stranger became someone&#39;s forever.</p><button class="discover-link" type="button" data-experience="heartbeat">Discover story <span aria-hidden="true">↗</span></button></div>
+        </article>
+        <article class="experience-card card-edge">
+          <a class="card-image" href="#experience-details" data-experience="edge" aria-label="Discover Beyond the Edge">
+            <img src="image/2.jpeg" alt="A lone hiker looking out over a dramatic mountain range" loading="lazy" data-stitch-original-src="d67e8d0c05050166===/uploads/2-be3ec6.jpg">
+            <span class="image-index">03 / DISCOVERY</span>
+            <span class="image-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="card-copy"><p class="card-category">ADVENTURE · DISCOVERY</p><h3>Beyond the Edge</h3><p>One wrong turn, one right sunrise, and a trail that changed everything.</p><button class="discover-link" type="button" data-experience="edge">Discover story <span aria-hidden="true">↗</span></button></div>
+        </article>
+        <article class="experience-card card-brave">
+          <a class="card-image" href="#experience-details" data-experience="brave" aria-label="Discover Life Stories">
+            <img src="image/3.jpeg" alt="Golden light breaking over a distant horizon" loading="lazy" data-stitch-original-src="5906b7b7ad4a64a3===/uploads/3-6e59fd.jpg">
+            <span class="image-index">04 / BECOMING</span>
+            <span class="image-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="card-copy"><p class="card-category">COURAGE · GROWTH</p><h3>Life Stories</h3><p>Stories that deserve to live.</p><button class="discover-link" type="button" data-experience="brave">Discover story <span aria-hidden="true">↗</span></button></div>
+        </article>
+      </div>
+      <p class="collection-footnote"><span aria-hidden="true">✳</span> THESE ARE NOT PRODUCTS. THEY ARE INVITATIONS TO UNDERSTAND.</p>
+    </section>
+
+    <section class="belief" id="belief" aria-labelledby="belief-title">
+      <div class="belief-image">
+        <img src="image/6.jpg" alt="A person standing in a vast landscape beneath a hazy sky" loading="lazy" data-stitch-original-src="e961f46b16b58bba===../images/belief_landscape.jpg">
+        <span class="image-side-note">A DIFFERENT WAY OF SEEING</span>
+      </div>
+      <div class="belief-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> What we believe</p>
+        <h2 id="belief-title">Objects can be owned.<br>But the meaning of a moment is <em>limitless.</em></h2>
+        <p>A photograph can show you the ocean. A story can bring back the salt on someone&#39;s lips, the cold in their hands, the fear they felt before jumping in.</p>
+        <p>We believe experiences become more meaningful when they&#39;re shared—not sold as possessions, but offered as points of connection. You don&#39;t leave with someone else&#39;s memory. You leave with a little more understanding.</p>
+        <a class="text-link" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a>
+      </div>
+      <span class="belief-index" aria-hidden="true">01—04</span>
+    </section>
+
+    <section class="how section-pad" aria-labelledby="how-title" id="how-it-works">
+      <div class="section-heading how-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> Simple by nature</p><h2 id="how-title">A little less owning.<br><em>A lot more feeling.</em></h2></div>
+        <p class="section-intro">No boxes to unwrap. No memories to claim. Just another way to meet the world.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><span class="step-number">01</span><span class="step-icon" aria-hidden="true">⌕</span><h3>Discover</h3><p>Browse real human experiences. Find a moment, a place, or a feeling that makes you pause.</p></article>
+        <article class="step"><span class="step-number">02</span><span class="step-icon" aria-hidden="true">↔</span><h3>Connect</h3><p>Meet the person behind the story and learn how they choose to share it—with care and on their terms.</p></article>
+        <article class="step"><span class="step-number">03</span><span class="step-icon" aria-hidden="true">✳</span><h3>Experience</h3><p>Step into another perspective. Take what resonates, and carry a new way of seeing with you.</p></article>
+      </div>
+    </section>
+
+    <section class="human-value" id="human-value" aria-labelledby="value-title">
+      <div class="value-topline"><span>AN OPEN INVITATION</span><span>HUMANITY, IN ALL ITS FORMS</span></div>
+      <p class="eyebrow"><span class="eyebrow-line"></span> The value of being human</p>
+      <h2 id="value-title">Every person is a universe<br>of <em>unwritten stories.</em></h2>
+      <p class="value-description">A story holds more than what happened. It carries the person who lived it—their perspective, their tenderness, the way they found their way through. When we listen, we make room for a world beyond our own.</p>
+      <blockquote>“The greatest things we share are not things at all. They are the moments that make us who we are.”</blockquote>
+      <span class="quote-attribution">— A BELIEF WE HOLD CLOSE</span>
+      <span class="value-spark" aria-hidden="true">✳</span>
+    </section>
+
+    <section class="share section-pad" id="share" aria-labelledby="share-title">
+      <div class="share-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Your story belongs here</p>
+        <h2 id="share-title">Your story could be<br>someone&#39;s greatest <em>discovery.</em></h2>
+        <p>Share the moments that shaped you. Your story might become someone else&#39;s most unforgettable experience.</p>
+        <div class="share-aside"><span aria-hidden="true">✳</span><span>SOME THINGS ARE PRICELESS.<br>SOME STORIES ARE TIMELESS.</span></div>
+      </div>
+      <form class="story-form" id="story-form">
+        <div class="form-row">
+          <label for="story-name">Your name <span>*</span><input id="story-name" name="name" type="text" autocomplete="name" placeholder="How should we call you?" required maxlength="80"></label>
+          <label for="story-category">Experience category <span>*</span>
+            <select id="story-category" name="category" required>
+              <option value disabled selected>Choose a feeling</option>
+              <option value="Childhood &amp; wonder">Childhood &amp; wonder</option>
+              <option value="Love &amp; connection">Love &amp; connection</option>
+              <option value="Adventure &amp; discovery">Adventure &amp; discovery</option>
+              <option value="Courage &amp; growth">Courage &amp; growth</option>
+              <option value="Something else">Something else</option>
+            </select>
+          </label>
+        </div>
+        <label for="story-title">Experience title <span>*</span><input id="story-title" name="title" type="text" placeholder="Give your moment a name" required maxlength="100"></label>
+        <label for="story-description">A short description <span>*</span><textarea id="story-description" name="description" rows="4" placeholder="What happened, and why has it stayed with you?" required minlength="10" maxlength="500"></textarea><span class="field-hint">10–500 characters</span></label>
+        <button class="button button-dark submit-button" type="submit">Share your story <span aria-hidden="true">↗</span></button>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        <p class="privacy-note">PRIVATE BY DESIGN · STORIES ARE SAVED ONLY IN THIS BROWSER ON THIS DEVICE. NOTHING IS UPLOADED.</p>
+        <p class="saved-story-count" id="saved-story-count" aria-live="polite">No stories saved on this device yet.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <a class="brand footer-brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">h<span>f</span>s</span>
+        <span class="brand-name">HUMANITY<br>FOR SALE</span>
+      </a>
+      <p class="footer-manifesto">A fictional marketplace for the<br>things that make us human.</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#experiences">Experiences</a><a href="#how-it-works">How it works</a><a href="#belief">Our belief</a><a href="#share">Share a story</a>
+      </nav>
+      <div class="team-info"><p class="footer-label">MADE WITH CARE BY</p><p><strong>ZENVIque</strong></p><p>Participant 1: Prineeth BI</p><p>Participant 2: Mahesha</p><p class="team-id-line"><strong>TEAM ID: ADD OFFICIAL ID</strong></p></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 HUMANITY FOR SALE · A FICTIONAL CONCEPT</span><a href="mailto:hello@humanityforsale.example">SAY HELLO ↗</a><a href="#home">BACK TO TOP ↑</a></div>
+  </footer>
+
+  <dialog class="experience-dialog" id="experience-details" aria-labelledby="dialog-title">
+    <button class="dialog-close" type="button" aria-label="Close story details">×</button>
+    <p class="eyebrow"><span class="eyebrow-line"></span><span id="dialog-category">A SHARED EXPERIENCE</span></p>
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-description"></p>
+    <div class="dialog-note"><span aria-hidden="true">✳</span> AN INVITATION TO SEE THROUGH SOMEONE ELSE&#39;S EYES.</div>
+    <a class="button button-dark dialog-cta" href="#share">Share a story <span aria-hidden="true">↗</span></a>
+  </dialog>
+
+  <script>
+    const experiences = {
+      wonder: {
+        category: "CHILDHOOD · WONDER",
+        title: "The Wonder Years",
+        description: "The summer the days seemed endless. A story about sticky fingers, make-believe kingdoms, and the particular kind of freedom you only understand once it has passed. Shared as a window into one person's childhood—not a memory to take, but a feeling to visit."
+      },
+      heartbeat: {
+        category: "LOVE · CONNECTION",
+        title: "The First Heartbeat",
+        description: "A first hello, a nervous laugh, and the surprising moment a stranger started to feel like home. This is a story about how connection begins in the smallest of gestures, and how one ordinary day can quietly change its shape."
+      },
+      edge: {
+        category: "ADVENTURE · DISCOVERY",
+        title: "Beyond the Edge",
+        description: "One wrong turn, one right sunrise, and a trail that changed everything. Follow a traveller through the uncertainty of getting lost, the kindness of a stranger, and the view that made the long way around feel exactly right."
+      },
+      brave: {
+        category: "COURAGE · GROWTH",
+        title: "Life Stories",
+        description: "The quiet, shaking second before saying what needed to be said. An intimate account of finding courage without feeling fearless—and discovering that becoming brave can begin with one small, honest sentence."
+      }
+    };
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const primaryNav = document.querySelector("#primary-nav");
+    const experienceDialog = document.querySelector("#experience-details");
+    const dialogTitle = document.querySelector("#dialog-title");
+    const dialogCategory = document.querySelector("#dialog-category");
+    const dialogDescription = document.querySelector("#dialog-description");
+    const storyForm = document.querySelector("#story-form");
+    const formMessage = document.querySelector("#form-message");
+
+    function closeMobileMenu() {
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+      primaryNav.classList.remove("is-open");
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+      menuToggle.setAttribute("aria-label", isExpanded ? "Open navigation" : "Close navigation");
+      primaryNav.classList.toggle("is-open", !isExpanded);
+    });
+
+    primaryNav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) closeMobileMenu();
+    });
+
+    function showExperience(experienceId) {
+      const experience = experiences[experienceId];
+      if (!experience) return;
+
+      dialogCategory.textContent = experience.category;
+      dialogTitle.textContent = experience.title;
+      dialogDescription.textContent = experience.description;
+      experienceDialog.showModal();
+    }
+
+    document.querySelectorAll("[data-experience]").forEach((trigger) => {
+      trigger.addEventListener("click", (event) => {
+        event.preventDefault();
+        showExperience(trigger.dataset.experience);
+      });
+    });
+
+    document.querySelector(".dialog-close").addEventListener("click", () => {
+      experienceDialog.close();
+    });
+
+    experienceDialog.addEventListener("click", (event) => {
+      if (event.target === experienceDialog) experienceDialog.close();
+    });
+
+    experienceDialog.querySelector(".dialog-cta").addEventListener("click", () => {
+      experienceDialog.close();
+    });
+
+    const savedStoryCount = document.querySelector("#saved-story-count");
+    const STORY_STORAGE_KEY = "humanityForSaleStories_v1";
+
+    function readSavedStories() {
+      try {
+        const value = JSON.parse(localStorage.getItem(STORY_STORAGE_KEY) || "[]");
+        return Array.isArray(value) ? value : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function refreshSavedStoryCount() {
+      const count = readSavedStories().length;
+      savedStoryCount.textContent = count === 0
+        ? "No stories saved on this device yet."
+        : `${count} ${count === 1 ? "story" : "stories"} saved privately on this device.`;
+    }
+    refreshSavedStoryCount();
+
+    storyForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      formMessage.textContent = "";
+      formMessage.classList.remove("is-error");
+      if (!storyForm.reportValidity()) return;
+
+      const name = storyForm.elements.name.value.trim();
+      const category = storyForm.elements.category.value;
+      const title = storyForm.elements.title.value.trim();
+      const description = storyForm.elements.description.value.trim();
+      if (!name || !category || !title || description.length < 10) {
+        formMessage.textContent = "Please complete every field. Your description must contain at least 10 characters.";
+        formMessage.classList.add("is-error");
+        return;
+      }
+
+      const stories = readSavedStories();
+      stories.push({ name, category, title, description, savedAt: new Date().toISOString() });
+      try {
+        localStorage.setItem(STORY_STORAGE_KEY, JSON.stringify(stories));
+        storyForm.reset();
+        formMessage.textContent = "Your story has been saved on this device. It has not been uploaded or shared.";
+        refreshSavedStoryCount();
+      } catch (error) {
+        formMessage.textContent = "This browser could not save your story. Check available storage or try another browser.";
+        formMessage.classList.add("is-error");
+      }
+    });
+
+    storyForm.addEventListener("input", () => {
+      formMessage.textContent = "";
+      formMessage.classList.remove("is-error");
+    });
+
+    // Find & Replace was removed to keep the interface focused on the experience.
+
+  </script>
+
+
+</body></html>
